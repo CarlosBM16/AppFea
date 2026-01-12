@@ -23,6 +23,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".SegundaActivity"/>
+        <activity android:name=".TerceraActivity"/>
     </application>
 
 </manifest>

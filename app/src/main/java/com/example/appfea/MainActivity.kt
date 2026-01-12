@@ -47,10 +47,7 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PrimeraPantalla(
-    onNavigateHome: () -> Unit = {},
-    onNavigateBack: () -> Unit = {},
-) {
+fun PrimeraPantalla() {
     val nombres = listOf(
         "Iván", "Carlos", "Salvador", "Víctor", "Mauricio",
         "Elena", "Lucía", "Javier", "Alicia", "Pedro",
@@ -64,7 +61,9 @@ fun PrimeraPantalla(
             TopAppBar(
                 title = { Text("APP fea") },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(onClick = {
+                        (context as? ComponentActivity)?.finish()
+                    }) {
                         Icon(
                             painterResource(R.drawable.baseline_arrow_back_ios_24),
                             contentDescription = "Volver"
@@ -72,7 +71,12 @@ fun PrimeraPantalla(
                     }
                 },
                 actions = {
-                    IconButton(onClick = onNavigateHome) {
+                    IconButton(onClick = {
+                        val intent = Intent(context, MainActivity::class.java)
+                        // Flag para no apilar muchas MainActivities si ya estamos en una
+                        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        context.startActivity(intent)
+                    }) {
                         Icon(
                             painterResource(R.drawable.baseline_home_24),
                             contentDescription = "Ir al inicio"
@@ -83,15 +87,36 @@ fun PrimeraPantalla(
         },
         bottomBar = {
             BottomAppBar {
-                IconButton(onClick = { /* ir a inicio */ }) {
+                IconButton(onClick = {
+                    val intent = Intent(context, MainActivity::class.java)
+                    // Flag para no apilar muchas MainActivities si ya estamos en una
+                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    context.startActivity(intent)
+                }, modifier = Modifier.weight(1f)) {
                     Icon(painterResource(R.drawable.baseline_home_24), contentDescription = "Inicio")
+                }
+
+                IconButton(onClick = {
+                    val intent = Intent(context, SegundaActivity::class.java)
+                    context.startActivity(intent)
+                }, modifier = Modifier.weight(1f)) {
+                    Icon(painterResource(R.drawable.baseline_format_list_bulleted_24), contentDescription = "Pantalla 2")
+                }
+
+                IconButton(onClick = {
+                    val intent = Intent(context, TerceraActivity::class.java)
+                    context.startActivity(intent)
+                }, modifier = Modifier.weight(1f)) {
+                    Icon(painterResource(R.drawable.music_note_24px), contentDescription = "Música")
                 }
             }
         }
     ) { padding ->
         LazyColumn (
             modifier = Modifier
-                .background(Color.Red),
+                .padding(padding)
+                .background(Color.Red)
+                .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             items(nombres) { nombre ->
@@ -101,7 +126,7 @@ fun PrimeraPantalla(
             item {
                 Image(
                     painter = painterResource(R.drawable.pixnio),
-                    contentDescription = "Imagen  de un paisaje"
+                    contentDescription = "Imagen de un paisaje"
                 )
             }
 
@@ -118,7 +143,6 @@ fun PrimeraPantalla(
             }
         }
     }
-
 }
 
 @Preview(showBackground = true)
